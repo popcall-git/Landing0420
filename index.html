@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI取代风险测试 | 你的职业安全吗？</title>
+    <meta name="description" content="10道题测试你的工作是否会被AI取代，评估你的职业安全等级">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #0f3460;
+            --highlight: #e94560;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text: #1a1a2e;
+            --text-secondary: #6c757d;
+            --border: #e9ecef;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 0 40px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent), var(--highlight));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 480px;
+            margin: 0 auto 32px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--highlight);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(233, 69, 96, 0.3);
+        }
+
+        .btn-primary svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Quiz Section */
+        .quiz-container {
+            display: none;
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .quiz-header {
+            background: var(--primary);
+            color: white;
+            padding: 24px 32px;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 2px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--highlight);
+            border-radius: 2px;
+            transition: width 0.4s ease;
+        }
+
+        .quiz-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .quiz-body {
+            padding: 40px 32px;
+        }
+
+        .question-number {
+            font-size: 14px;
+            color: var(--highlight);
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .question-text {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 32px;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 20px 24px;
+            background: var(--bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option:hover {
+            border-color: var(--accent);
+            background: white;
+        }
+
+        .option-marker {
+            width: 28px;
+            height: 28px;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            margin-right: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+
+        .option:hover .option-marker {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .option-text {
+            font-size: 16px;
+            color: var(--text);
+        }
+
+        /* Result Section */
+        .result-container {
+            display: none;
+            text-align: center;
+        }
+
+        .result-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            padding: 48px 40px;
+            margin-bottom: 24px;
+        }
+
+        .result-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 36px;
+        }
+
+        .result-icon.safe {
+            background: rgba(40, 167, 69, 0.1);
+        }
+
+        .result-icon.warning {
+            background: rgba(255, 193, 7, 0.1);
+        }
+
+        .result-icon.danger {
+            background: rgba(220, 53, 69, 0.1);
+        }
+
+        .result-level {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .result-level.safe { color: var(--success); }
+        .result-level.warning { color: var(--warning); }
+        .result-level.danger { color: var(--danger); }
+
+        .result-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .result-score {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .result-score.safe { color: var(--success); }
+        .result-score.warning { color: var(--warning); }
+        .result-score.danger { color: var(--danger); }
+
+        .result-max {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .result-desc {
+            font-size: 16px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            max-width: 480px;
+            margin: 0 auto 32px;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 16px;
+            padding: 40px;
+            color: white;
+        }
+
+        .cta-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .cta-desc {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 24px;
+        }
+
+        .btn-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--highlight);
+            color: white;
+            border: none;
+            padding: 18px 48px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(233, 69, 96, 0.4);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .quiz-body {
+                padding: 32px 24px;
+            }
+            
+            .question-text {
+                font-size: 18px;
+            }
+            
+            .option {
+                padding: 16px 20px;
+            }
+            
+            .result-card {
+                padding: 32px 24px;
+            }
+            
+            .result-score {
+                font-size: 42px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-badge">职业风险评估</div>
+            <h1>你的工作会被AI取代吗？</h1>
+            <p>10道题，3分钟，快速评估你的职业安全等级。基于2025年AI发展趋势与就业市场数据。</p>
+            <button class="btn-primary" onclick="startQuiz()">
+                开始测试
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </button>
+        </section>
+
+        <!-- Quiz Section -->
+        <section class="quiz-container" id="quiz">
+            <div class="quiz-header">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar" style="width: 10%"></div>
+                </div>
+                <div class="quiz-meta">
+                    <span id="questionCounter">问题 1/10</span>
+                    <span>AI取代风险测试</span>
+                </div>
+            </div>
+            <div class="quiz-body">
+                <div class="question-number">Question <span id="qNum">01</span></div>
+                <h2 class="question-text" id="questionText">加载中...</h2>
+                <div class="options" id="options"></div>
+            </div>
+        </section>
+
+        <!-- Result Section -->
+        <section class="result-container" id="result">
+            <div class="result-card fade-in">
+                <div class="result-icon" id="resultIcon">🛡️</div>
+                <div class="result-level" id="resultLevel">安全等级</div>
+                <h2 class="result-title" id="resultTitle">评估结果</h2>
+                <div class="result-score" id="resultScore">85</div>
+                <div class="result-max">/ 100 分</div>
+                <p class="result-desc" id="resultDesc">分析结果...</p>
+            </div>
+            
+            <div class="cta-section fade-in">
+                <h3 class="cta-title">提升你的职业竞争力</h3>
+                <p class="cta-desc">获取个性化AI时代生存指南，掌握不可替代的核心技能</p>
+                <a href="https://www.langtushijie.com/" class="btn-cta" target="_blank">
+                    查看完整报告
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/>
+                    </svg>
+                </a>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>© 2025 AI职业风险评估 | 数据仅供参考</p>
+        </footer>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "你的工作中，重复性任务占比多少？",
+                options: [
+                    { text: "超过70%，每天做类似的事", score: 10 },
+                    { text: "50%左右，有一定变化", score: 20 },
+                    { text: "30%以下，工作内容多变", score: 30 },
+                    { text: "几乎没有重复性工作", score: 40 }
+                ]
+            },
+            {
+                question: "你的工作是否需要复杂的人际沟通与协调？",
+                options: [
+                    { text: "很少，主要是独立完成任务", score: 10 },
+                    { text: "偶尔需要与同事沟通", score: 20 },
+                    { text: "经常需要跨部门协调", score: 30 },
+                    { text: "核心工作就是人际沟通与谈判", score: 40 }
+                ]
+            },
+            {
+                question: "你的工作需要多少创造性思维？",
+                options: [
+                    { text: "按流程执行即可，不需要创新", score: 10 },
+                    { text: "偶尔需要想一些新点子", score: 20 },
+                    { text: "经常需要创新解决方案", score: 30 },
+                    { text: "工作本质就是创造新事物", score: 40 }
+                ]
+            },
+            {
+                question: "你所在行业受AI冲击的程度如何？",
+                options: [
+                    { text: "已经有很多岗位被替代", score: 10 },
+                    { text: "听说正在引入AI工具", score: 20 },
+                    { text: "有一些讨论但变化不大", score: 30 },
+                    { text: "AI难以进入的领域", score: 40 }
+                ]
+            },
+            {
+                question: "你的工作是否涉及实体操作或现场作业？",
+                options: [
+                    { text: "纯电脑办公，无实体操作", score: 10 },
+                    { text: "偶尔需要外出或操作设备", score: 20 },
+                    { text: "经常需要现场工作", score: 30 },
+                    { text: "高度依赖实体技能与现场判断", score: 40 }
+                ]
+            },
+            {
+                question: "处理突发状况和例外情况的能力对你的工作有多重要？",
+                options: [
+                    { text: "很少遇到例外情况", score: 10 },
+                    { text: "偶尔需要处理异常", score: 20 },
+                    { text: "经常需要灵活应变", score: 30 },
+                    { text: "每天都在处理复杂变数", score: 40 }
+                ]
+            },
+            {
+                question: "你的工作需要多少情感智能（EQ）？",
+                options: [
+                    { text: "几乎不需要", score: 10 },
+                    { text: "基本的职场礼仪即可", score: 20 },
+                    { text: "需要理解他人情绪并回应", score: 30 },
+                    { text: "需要深度共情与情绪引导", score: 40 }
+                ]
+            },
+            {
+                question: "你是否掌握AI工具来增强工作效率？",
+                options: [
+                    { text: "从不使用AI工具", score: 10 },
+                    { text: "偶尔尝试，但不熟练", score: 25 },
+                    { text: "经常使用AI辅助工作", score: 35 },
+                    { text: "能熟练运用AI大幅提升效率", score: 40 }
+                ]
+            },
+            {
+                question: "你的专业领域知识更新速度如何？",
+                options: [
+                    { text: "学一次可以用很多年", score: 10 },
+                    { text: "几年需要更新一次", score: 20 },
+                    { text: "每年都需要学习新知识", score: 30 },
+                    { text: "持续学习是工作的一部分", score: 40 }
+                ]
+            },
+            {
+                question: "如果AI能完成你50%的工作，你的价值在哪里？",
+                options: [
+                    { text: "没想过这个问题", score: 10 },
+                    { text: "可能很难证明自己的价值", score: 20 },
+                    { text: "我有AI做不到的独特能力", score: 30 },
+                    { text: "我能驾驭AI创造更大价值", score: 40 }
+                ]
+            }
+        ];
+
+        let currentQuestion = 0;
+        let totalScore = 0;
+
+        function startQuiz() {
+            document.getElementById('hero').style.display = 'none';
+            document.getElementById('quiz').style.display = 'block';
+            document.getElementById('quiz').classList.add('fade-in');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('qNum').textContent = String(currentQuestion + 1).padStart(2, '0');
+            document.getElementById('questionText').textContent = q.question;
+            document.getElementById('questionCounter').textContent = `问题 ${currentQuestion + 1}/10`;
+            document.getElementById('progressBar').style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+
+            const optionsHtml = q.options.map((opt, idx) => `
+                <div class="option" onclick="selectOption(${idx})">
+                    <div class="option-marker">${String.fromCharCode(65 + idx)}</div>
+                    <div class="option-text">${opt.text}</div>
+                </div>
+            `).join('');
+            
+            document.getElementById('options').innerHTML = optionsHtml;
+        }
+
+        function selectOption(idx) {
+            totalScore += questions[currentQuestion].options[idx].score;
+            currentQuestion++;
+            
+            if (currentQuestion < questions.length) {
+                showQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz').style.display = 'none';
+            document.getElementById('result').style.display = 'block';
+            
+            const maxScore = questions.length * 40;
+            const percentage = Math.round((totalScore / maxScore) * 100);
+            
+            let level, title, desc, icon, levelClass;
+            
+            if (percentage >= 75) {
+                level = '低危区域';
+                levelClass = 'safe';
+                title = '你的职业相对安全';
+                icon = '🛡️';
+                desc = '你的工作具有较强的不可替代性，涉及复杂的人际互动、创造性思维或实体操作。继续保持学习，关注AI发展趋势，将AI作为提升效率的工具而非威胁。';
+            } else if (percentage >= 50) {
+                level = '中危区域';
+                levelClass = 'warning';
+                title = '需要关注风险';
+                icon = '⚠️';
+                desc = '你的工作有一定被AI替代的风险，建议主动学习AI工具，培养AI难以复制的软技能（如创造力、情商、复杂决策），并考虑向管理或策略层面发展。';
+            } else {
+                level = '高危区域';
+                levelClass = 'danger';
+                title = '建议立即行动';
+                icon = '🚨';
+                desc = '你的工作高度重复且规则明确，被AI替代的风险较高。建议尽快学习新技能，转型到需要人类独特能力的领域，或掌握AI工具让自己成为"会使用AI的人"。';
+            }
+            
+            document.getElementById('resultIcon').textContent = icon;
+            document.getElementById('resultIcon').className = `result-icon ${levelClass}`;
+            document.getElementById('resultLevel').textContent = level;
+            document.getElementById('resultLevel').className = `result-level ${levelClass}`;
+            document.getElementById('resultTitle').textContent = title;
+            document.getElementById('resultScore').textContent = percentage;
+            document.getElementById('resultScore').className = `result-score ${levelClass}`;
+            document.getElementById('resultDesc').textContent = desc;
+        }
+    </script>
+</body>
+</html>
